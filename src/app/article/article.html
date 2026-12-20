@@ -1,0 +1,8 @@
+@for (article of articles; track article.id){
+  @if (article.publie) {
+    <p class="titre">{{article.titre}}</p>
+    <p class="titre">{{article.contenu}}</p>
+    <p class="titre">{{article.date_creation}}</p>
+    <hr/>
+  }
+}
