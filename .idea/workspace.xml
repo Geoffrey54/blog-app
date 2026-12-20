@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1a37231b-6ec3-417d-85fa-d899f63156b6" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Geoffrey54"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Geoffrey54/blog-app.git",
+    "accountId": "3805adbb-05e9-4ceb-8ab9-35a68acaa1ab"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.050846969400405" />
+      <entry key="MS500" value="4.46264365675904" />
+      <entry key="S2" value="9.985951007082479" />
+      <entry key="S5" value="16.217146350859274" />
+      <entry key="S10" value="20.662329032162027" />
+      <entry key="S30" value="25.50410941376232" />
+      <entry key="S60" value="27.838737704071896" />
+      <entry key="M2" value="36.57089951010467" />
+      <entry key="M5" value="68.31175747847557" />
+      <entry key="M10" value="95.63729118877" />
+      <entry key="M15" value="108.44971983423451" />
+      <entry key="M30" value="123.74835854800376" />
+      <entry key="H1" value="133.50873025202117" />
+      <entry key="H2" value="149.3842593652465" />
+      <entry key="H4" value="181.8726053208177" />
+      <entry key="D1" value="261.0001315541324" />
+      <entry key="W1" value="284.6391157701882" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="3.4164276308569844E-233" />
+      <entry key="S60" value="1.1705390010879948E-116" />
+      <entry key="M2" value="2.2631843146742335E-58" />
+      <entry key="M5" value="2.3362714707915268E-23" />
+      <entry key="M10" value="1.3693230178770773E-11" />
+      <entry key="M15" value="1.338163723448325E-7" />
+      <entry key="M30" value="0.0015926334895043058" />
+      <entry key="H1" value="0.19430008342365485" />
+      <entry key="H2" value="2.2206243456789814" />
+      <entry key="H4" value="7.575245946185879" />
+      <entry key="D1" value="21.160483744105477" />
+      <entry key="W1" value="25.245882907156886" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.902626834689833" />
+      <entry key="MS500" value="4.351369072941604" />
+      <entry key="S2" value="9.933577386062664" />
+      <entry key="S5" value="16.16092982389336" />
+      <entry key="S10" value="20.59594687705098" />
+      <entry key="S30" value="25.45855899382871" />
+      <entry key="S60" value="27.81074788878507" />
+      <entry key="M2" value="36.5540183151031" />
+      <entry key="M5" value="68.30267725476445" />
+      <entry key="M10" value="95.6318993583864" />
+      <entry key="M15" value="108.44587098481352" />
+      <entry key="M30" value="123.7478745383689" />
+      <entry key="H1" value="133.70173895155253" />
+      <entry key="H2" value="151.6031363896292" />
+      <entry key="H4" value="189.44555217309963" />
+      <entry key="D1" value="282.15963635115014" />
+      <entry key="W1" value="309.88483337241865" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NjNwvQD0PwqVLxludzHgKK0FzL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Geoffrey/workspace/blog-app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "C:/Users/Geoffrey/AppData/Roaming/fnm/aliases/default/node",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "C:\\Users\\Geoffrey\\workspace\\blog-app\\node_modules\\prettier",
+    "settings.editor.selected.configurable": "settings.javascript.runtime",
+    "ts.external.directory.path": "C:\\Users\\Geoffrey\\workspace\\blog-app\\node_modules\\typescript\\lib"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Geoffrey\workspace\blog-app\src\app\models" />
+      <recent name="C:\Users\Geoffrey\workspace\blog-app\src\app\article" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.Angular CLI Server">
+    <configuration name="Angular Application" type="JavascriptDebugType" uri="http://localhost:4200">
+      <method v="2" />
+    </configuration>
+    <configuration name="Angular CLI Server" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1a37231b-6ec3-417d-85fa-d899f63156b6" name="Changes" comment="" />
+      <created>1797756761052</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797756761052</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
