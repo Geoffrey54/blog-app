@@ -29,7 +29,7 @@ windows: .\mvnw spring-boot:run
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 The backend will be reached by typing `http://localhost:8080/blog/api/article/1` in a browser to get the article number 1.
 
-##H2 console
+## H2 console
 
 To see the database go to `http://localhost:8080/h2-console`
 Password : password
