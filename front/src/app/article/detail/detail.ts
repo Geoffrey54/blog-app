@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Article } from '../../models/article.model';
 import { articles } from '../article.data';
 
@@ -16,9 +16,9 @@ export class Detail {
   private articles: Article[] = articles;
 
   ngOnInit() {
-    console.log('id:' + this.id());
-    this.contenu = this.articles[this.id()-1].contenu;
-    this.titre = this.articles[this.id()-1].titre;
-    this.dateP = this.articles[this.id()-1].date_creation;
+    const articleNum =  this.id() - 1;
+    this.contenu = this.articles[articleNum].contenu;
+    this.titre = this.articles[articleNum].titre;
+    this.dateP = this.articles[articleNum].date_creation;
   }
 }

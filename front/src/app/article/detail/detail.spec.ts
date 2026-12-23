@@ -11,6 +11,7 @@ describe('Detail', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(Detail);
+    fixture.componentRef.setInput('id', 1);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
