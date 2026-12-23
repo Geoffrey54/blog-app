@@ -1,3 +1,15 @@
 import { Routes } from '@angular/router';
+import { Detail } from './article/detail/detail';
+import { Article } from './article/article';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    component: Article
+  },{
+    path: 'detail/:id',
+    component: Detail,
+  }
+];
+
+

@@ -1,4 +1,9 @@
 header {
   height: auto;
-  border-bottom: 1px solid black;
+  padding-bottom: 2%;
+}
+
+main {
+  background-color: cornsilk;
+  border-top: 1px solid darkslategrey;
 }

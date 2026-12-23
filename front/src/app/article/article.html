@@ -1,8 +1,12 @@
 @for (article of articles; track article.id){
   @if (article.publie) {
-    <p class="titre">{{article.titre}}</p>
-    <p class="titre">{{article.contenu}}</p>
-    <p class="titre">{{article.date_creation}}</p>
-    <hr/>
+    <article class="article">
+      <p class="titre">{{article.titre}}</p>
+      <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
+      <p class="date">{{article.date_creation}}</p>
+      <span class="right"><a [routerLink]="['/detail', article.id]">Go>></a></span>
+    </article>
+
+    <hr class="space"/>
   }
 }
