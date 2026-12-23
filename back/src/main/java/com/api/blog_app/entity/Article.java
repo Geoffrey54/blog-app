@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Entity
@@ -17,8 +19,8 @@ public class Article {
     private String titre;
     private String slug;
     private String contenu;
-    private Date dateCreation;
-    private Date dateMaj;
+    private LocalDateTime dateCreation;
+    private LocalDateTime dateMaj;
     private Boolean publie;
 
     public Long getId() {
@@ -53,21 +55,22 @@ public class Article {
         this.contenu = contenu;
     }
 
-    public Date getDateMaj() {
+    public LocalDateTime getDateMaj() {
         return dateMaj;
     }
 
-    public void setDateMaj(Date dateMaj) {
+    public void setDateMaj(LocalDateTime dateMaj) {
         this.dateMaj = dateMaj;
     }
 
-    public Date getDateCreation() {
+    public LocalDateTime getDateCreation() {
         return dateCreation;
     }
 
-    public void setDateCreation(Date dateCreation) {
+    public void setDateCreation(LocalDateTime dateCreation) {
         this.dateCreation = dateCreation;
     }
+
 
     public Boolean getPublie() {
         return publie;
