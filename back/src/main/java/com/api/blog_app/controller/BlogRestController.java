@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/blog/api")
 public class BlogRestController {
@@ -22,6 +24,11 @@ public class BlogRestController {
     @GetMapping("/article/{id}")
     public Article getArticle(@PathVariable Long id){
         return articleService.searchByArticle(id);
+    }
+
+    @GetMapping("/articles")
+    public List<Article> getAllArticle(){
+        return articleService.searchAll();
     }
 
 }

@@ -5,9 +5,7 @@ import com.api.blog_app.exception.NoArticleException;
 import com.api.blog_app.repository.ArticleRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class ArticleService {
@@ -23,6 +21,9 @@ public class ArticleService {
     }
 
     public List<Article> searchAll(){
-        return articleRepository.findAll();
+        List<Article> articles = articleRepository.findAll();
+        articles.sort((a, b) -> a.getDateCreation().isEqual(b.getDateCreation()) ? 0 :  a.getDateCreation().isBefore(b.getDateCreation()) ? 1 : -1);
+        List<Article> ArticlesFiltered = articles.stream().filter(Article::getPublie).toList();
+        return ArticlesFiltered;
     }
 }
