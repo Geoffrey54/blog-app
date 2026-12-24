@@ -15,6 +15,6 @@ export class Detail {
 
   ngOnInit() {
     const articleNum = this.slug();
-    this.article = this.articles.find((a) => a.slug === articleNum);
+    this.article = this.articles.find((a) => a.slug === articleNum && a.publie);
   }
 }

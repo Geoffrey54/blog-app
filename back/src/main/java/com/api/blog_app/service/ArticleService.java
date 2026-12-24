@@ -30,6 +30,7 @@ public class ArticleService {
 
     public Article searchBySlug(String slug){
         Optional<Article> articleSlug = articleRepository.findBySlug(slug);
+        articleSlug.filter(Article::getPublie);
         return  articleSlug.orElseThrow(() -> new NoArticleSlugException(slug));
     }
 }
