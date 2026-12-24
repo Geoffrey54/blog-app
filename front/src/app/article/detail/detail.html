@@ -1,9 +1,9 @@
 <div>
-  @if (article) {
-    <small>le {{article.date_creation}}</small>
-    <p>{{article.titre}}</p>
+  @if (article()) {
+    <small>le {{article()?.date_creation}}</small>
+    <p>{{article()?.titre}}</p>
     <p></p>
-    <p>{{article.contenu}}</p>
+    <p>{{article()?.contenu}}</p>
   } @else {
     <p>article introuvable</p>
   }

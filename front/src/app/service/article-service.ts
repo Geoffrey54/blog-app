@@ -10,7 +10,10 @@ export class ArticleService {
   private httpClient = inject(HttpClient);
 
   public getArticles(): Observable<ArticleModel[]> {
-    console.log('getArticles' + API_URL);
     return this.httpClient.get<ArticleModel[]>(API_URL + `/articles`, {});
+  }
+
+  public getArticle(slug: string): Observable<ArticleModel> {
+    return this.httpClient.get<ArticleModel>(API_URL + `/article/` + slug, {});
   }
 }

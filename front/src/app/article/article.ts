@@ -15,7 +15,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class Article {
   private articleService = inject(ArticleService);
   private articles = toSignal(this.articleService?.getArticles(), { initialValue: [] });
-  private articles$?: Observable<ArticleModel[]>;
 
   private sliceContenu(contenu: string): string {
     return contenu.substring(0, 150) + '...';
