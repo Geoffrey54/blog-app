@@ -23,7 +23,7 @@ public class BlogRestController {
     public Article getArticle(@PathVariable Long id){
         return articleService.searchByArticle(id);
     }
-    
+
     @GetMapping("/articles")
     public List<Article> getAllArticle(){
         return articleService.searchAll();
