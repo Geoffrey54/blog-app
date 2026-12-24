@@ -1,6 +1,10 @@
 <div>
-  <small>le {{dateP}}</small>
-  <p>{{titre}}</p>
-  <p></p>
-  <p>{{contenu}}</p>
+  @if (article) {
+    <small>le {{article.date_creation}}</small>
+    <p>{{article.titre}}</p>
+    <p></p>
+    <p>{{article.contenu}}</p>
+  } @else {
+    <p>article introuvable</p>
+  }
 </div>

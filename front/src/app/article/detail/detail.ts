@@ -9,16 +9,12 @@ import { articles } from '../article.data';
   templateUrl: './detail.html',
 })
 export class Detail {
-  id = input.required<number>();
-  private contenu: string = '';
-  private titre: string = '';
-  private dateP: string = '';
+  slug = input.required<string>();
+  private article: Article | undefined;
   private articles: Article[] = articles;
 
   ngOnInit() {
-    const articleNum =  this.id() - 1;
-    this.contenu = this.articles[articleNum].contenu;
-    this.titre = this.articles[articleNum].titre;
-    this.dateP = this.articles[articleNum].date_creation;
+    const articleNum = this.slug();
+    this.article = this.articles.find((a) => a.slug === articleNum);
   }
 }

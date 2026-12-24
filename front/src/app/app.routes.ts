@@ -5,11 +5,12 @@ import { Article } from './article/article';
 export const routes: Routes = [
   {
     path: '',
-    component: Article
-  },{
-    path: 'detail/:id',
+    component: Article,
+  },
+  {
+    path: 'article/:slug',
     component: Detail,
-  }
+  },
 ];
 
 
