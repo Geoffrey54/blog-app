@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/blog/api")
+@CrossOrigin
 public class BlogRestController {
 
     private final ArticleService articleService;
@@ -22,8 +23,7 @@ public class BlogRestController {
     public Article getArticle(@PathVariable Long id){
         return articleService.searchByArticle(id);
     }
-
-    @CrossOrigin
+    
     @GetMapping("/articles")
     public List<Article> getAllArticle(){
         return articleService.searchAll();

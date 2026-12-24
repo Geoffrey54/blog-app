@@ -1,4 +1,4 @@
-@for (article of articles$ | async; track article.id){
+@for (article of articles(); track article.id){
     <article class="article">
       <p class="titre">{{article.titre}}</p>
       <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
