@@ -21,7 +21,7 @@ public class BlogRestController {
         this.articleService = articleService;
     }
 
-    @GetMapping("/article/{id}")
+    @GetMapping("/detail/{id}")
     public Article getArticle(@PathVariable Long id){
         return articleService.searchByArticle(id);
     }
@@ -29,6 +29,11 @@ public class BlogRestController {
     @GetMapping("/articles")
     public List<Article> getAllArticle(){
         return articleService.searchAll();
+    }
+
+    @GetMapping("/article/{slug}")
+    public Article getArticle(@PathVariable String slug){
+        return articleService.searchBySlug(slug);
     }
 
 }
