@@ -18,7 +18,7 @@ public class ArticleService {
 
     public Article searchByArticle(long id){
         Optional<Article> reponse = articleRepository.findById(id);
-        return reponse.orElseThrow(() -> new NoArticleException(id));
+        return reponse.filter(Article::getPublie).orElseThrow(() -> new NoArticleException(id));
     }
 
     public List<Article> searchAll(){

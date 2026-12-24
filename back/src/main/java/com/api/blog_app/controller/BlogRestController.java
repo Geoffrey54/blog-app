@@ -3,10 +3,7 @@ package com.api.blog_app.controller;
 import com.api.blog_app.entity.Article;
 import com.api.blog_app.service.ArticleService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,6 +23,7 @@ public class BlogRestController {
         return articleService.searchByArticle(id);
     }
 
+    @CrossOrigin
     @GetMapping("/articles")
     public List<Article> getAllArticle(){
         return articleService.searchAll();

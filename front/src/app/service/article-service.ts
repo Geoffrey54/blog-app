@@ -1,0 +1,16 @@
+import { inject, Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ArticleModel } from '../models/article.model';
+import { Observable } from 'rxjs';
+import { API_URL } from '../api-url';
+
+
+@Service()
+export class ArticleService {
+  private httpClient = inject(HttpClient);
+
+  public getArticles(): Observable<ArticleModel[]> {
+    console.log('getArticles' + API_URL);
+    return this.httpClient.get<ArticleModel[]>(API_URL + `/articles`, {});
+  }
+}
