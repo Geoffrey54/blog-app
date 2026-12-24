@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { ArticleModel } from '../../models/article.model';
-import { articles } from '../article.data';
 import { HttpClient } from '@angular/common/http';
 import { catchError, of, switchMap, tap } from 'rxjs';
 import { ArticleService } from '../../service/article-service';

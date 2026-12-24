@@ -2,7 +2,7 @@
     <article class="article">
       <p class="titre">{{article.titre}}</p>
       <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
-      <p class="date">{{article.date_creation}}</p>
+      <p class="date">{{article.dateCreation}}</p>
       <span class="right"><a [routerLink]="['/article', article.slug]">Go>></a></span>
     </article>
 
