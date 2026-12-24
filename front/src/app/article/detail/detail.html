@@ -1,6 +1,6 @@
 <div>
   @if (article()) {
-    <small>le {{article()?.date_creation}}</small>
+    <small>le {{article()?.date_creation | date:('DD/mm/YYYY') }}</small>
     <p>{{article()?.titre}}</p>
     <p></p>
     <p>{{article()?.contenu}}</p>

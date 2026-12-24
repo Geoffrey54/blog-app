@@ -3,7 +3,7 @@ export interface ArticleModel {
   titre: string;
   slug: string;
   contenu: string;
-  date_creation: Date;
-  date_maj?: Date;
+  date_creation: string;
+  date_maj?: string;
   publie: boolean;
 }
