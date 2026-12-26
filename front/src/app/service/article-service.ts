@@ -11,8 +11,7 @@ export class ArticleService {
 
   public getArticles(): Observable<ArticleModel[]> {
     return this.httpClient
-      .get<ArticleModel[]>(API_URL + `/articles`, {})
-      .pipe(tap((test) => console.log("articles",test)));
+      .get<ArticleModel[]>(API_URL + `/articles`, {});
   }
 
   public getArticle(slug: string): Observable<ArticleModel> {

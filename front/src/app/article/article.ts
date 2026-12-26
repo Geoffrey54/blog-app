@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ArticleService } from '../service/article-service';
 import { ArticleModel } from '../models/article.model';
@@ -8,7 +8,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   selector: 'app-article',
   styleUrl: './article.css',
   templateUrl: './article.html',
@@ -20,7 +20,6 @@ export class Article {
       catchError(() => {
         return of(null);
       }),
-      tap((data) => console.log('data', data)),
     ),
     { initialValue: [] },
   );

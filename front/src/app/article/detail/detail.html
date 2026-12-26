@@ -4,7 +4,11 @@
     <p>{{article()?.titre}}</p>
     <p></p>
     <p>{{article()?.contenu}}</p>
-  } @else {
+  } @else if(error() === 404) {
     <p>article introuvable</p>
+  } @else if (error() === 500) {
+    <p>erreur serveur</p>
+  } @else {
+    <p>site indisponible</p>
   }
 </div>

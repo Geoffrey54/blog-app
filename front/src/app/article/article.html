@@ -3,7 +3,7 @@
       <article class="article">
         <p class="titre">{{article.titre}}</p>
         <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
-        <p class="date">{{article.dateCreation}}</p>
+        <p class="date">{{article.dateCreation | date:('d/M/yy')}}</p>
         <span class="right"><a [routerLink]="['/article', article.slug]">Go>></a></span>
       </article>
 
@@ -12,7 +12,5 @@
     <p>Aucun article a afficher !</p>
   }
 } @else {
-  @if(articles() === null){
     <p>site indisponible</p>
-  }
 }
