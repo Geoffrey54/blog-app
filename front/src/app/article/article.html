@@ -1,10 +1,18 @@
-@for (article of articles(); track article.id){
-    <article class="article">
-      <p class="titre">{{article.titre}}</p>
-      <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
-      <p class="date">{{article.dateCreation}}</p>
-      <span class="right"><a [routerLink]="['/article', article.slug]">Go>></a></span>
-    </article>
+@if(articles() !== null){
+  @for (article of articles(); track article.id){
+      <article class="article">
+        <p class="titre">{{article.titre}}</p>
+        <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
+        <p class="date">{{article.dateCreation}}</p>
+        <span class="right"><a [routerLink]="['/article', article.slug]">Go>></a></span>
+      </article>
 
-    <hr class="space"/>
+      <hr class="space"/>
+  } @empty {
+    <p>Aucun article a afficher ! {{error()}}</p>
+  }
+} @else {
+  @if(articles() === null){
+    <p>site indisponible</p>
+  }
 }
