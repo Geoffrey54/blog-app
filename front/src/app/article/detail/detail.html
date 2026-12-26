@@ -1,9 +1,10 @@
 <div>
   @if (article()) {
     <small>le {{article()?.dateCreation | date:('d/M/yy') }}</small>
+    <div class="article">
     <p>{{article()?.titre}}</p>
-    <p></p>
     <p>{{article()?.contenu}}</p>
+    </div>
   } @else if(error() === 404) {
     <p>article introuvable</p>
   } @else if (error() === 500) {

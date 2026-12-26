@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+.content {
+  flex: 1;
+  padding-left: 8px;
+}
+footer {
+  flex-shrink: 0;
+}
+.center {
+  text-align: center;
+  align-items: center;
+}
+body {
+  margin : 0px;
+}

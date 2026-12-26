@@ -1,10 +1,14 @@
+<div class="center">
 @if(articles() !== null){
   @for (article of articles(); track article.id){
       <article class="article">
         <p class="titre">{{article.titre}}</p>
         <div class="inArticle"><p >{{sliceContenu(article.contenu)}}</p></div>
-        <p class="date">{{article.dateCreation | date:('d/M/yy')}}</p>
-        <span class="right"><a [routerLink]="['/article', article.slug]">Go>></a></span>
+        <span>
+          <p class="date">{{article.dateCreation | date:('d/M/yy')}}
+            <a class="right" [routerLink]="['/article', article.slug]">Go>></a>
+          </p>
+        </span>
       </article>
 
       <hr class="space"/>
@@ -14,3 +18,4 @@
 } @else {
     <p>site indisponible</p>
 }
+</div>

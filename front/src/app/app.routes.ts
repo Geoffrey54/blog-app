@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Detail } from './article/detail/detail';
 import { Article } from './article/article';
+import { PageNotFound } from './page-not-found/page-not-found';
 
 export const routes: Routes = [
   {
@@ -11,6 +12,7 @@ export const routes: Routes = [
     path: 'article/:slug',
     component: Detail,
   },
+  { path: '**', component: PageNotFound },
 ];
 
 
