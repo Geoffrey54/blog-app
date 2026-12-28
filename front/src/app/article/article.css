@@ -16,7 +16,9 @@
 }
 
 .titre {
-  font-family: Arial;
+  font-family:  math;
+  font-style: oblique;
+  text-decoration: aliceblue;
 }
 
 .right {

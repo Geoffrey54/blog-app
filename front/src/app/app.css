@@ -1,6 +1,5 @@
 header {
   height: auto;
-  padding-bottom: 2%;
 }
 
 div.content {
@@ -12,4 +11,14 @@ div.content {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+.title {
+  font-size: 3vw;
+  font-family: Gabriola;
+}
+
+h1 a {
+  font-style: normal;
+  text-decoration: none;
 }
