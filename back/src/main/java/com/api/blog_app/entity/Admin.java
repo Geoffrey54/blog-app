@@ -11,6 +11,7 @@ public class Admin {
 
     @Column(unique = true, nullable = false)
     private String login;
+    @Column(nullable = false)
     private String password;
 
     public Long getId() {
