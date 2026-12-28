@@ -1,9 +1,11 @@
 package com.api.blog_app.configuration;
 
-import ch.qos.logback.classic.Logger;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 
 
@@ -13,12 +15,16 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain web(HttpSecurity http) throws Exception {
-        http
+        http.headers((header) -> header.frameOptions(
+                        HeadersConfigurer.FrameOptionsConfig::sameOrigin
+                ))
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/blog/api/admin/**").authenticated()
-                ).authorizeHttpRequests((authorize) -> authorize
-                        .anyRequest().permitAll()
-                );
+                        .requestMatchers("/blog/api/admin/**").authenticated().anyRequest().permitAll()
+
+                ).httpBasic(Customizer.withDefaults());
+
+
 
         return http.build();
     }
