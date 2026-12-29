@@ -32,6 +32,6 @@ public class AdminInitializer implements CommandLineRunner {
             adminS.setLogin(this.login);
             adminS.setPassword(passwordEncoder.encode(this.password));
             this.adminRepository.save(adminS);
-        };
+        }
     }
 }
