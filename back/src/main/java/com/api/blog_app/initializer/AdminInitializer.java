@@ -1,7 +1,6 @@
 package com.api.blog_app.initializer;
 
 import com.api.blog_app.entity.Admin;
-import com.api.blog_app.record.AdminRecord;
 import com.api.blog_app.repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -27,7 +26,7 @@ public class AdminInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        Optional<AdminRecord> admin = this.adminRepository.findByLogin(this.login);
+        Optional<Admin> admin = this.adminRepository.findByLogin(this.login);
         if(admin.isEmpty()){
             Admin adminS = new Admin();
             adminS.setLogin(this.login);
