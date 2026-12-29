@@ -39,3 +39,7 @@ url : jdbc:h2:mem:blog-app
 ## ADMIN
 
 ajouter les variables d'environnement ADMIN_LOGIN et ADMIN_PASSWORD.
+
+## JWT
+
+ajouter la variable d'environnement JWT_SECRET.
