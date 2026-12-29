@@ -35,3 +35,7 @@ To see the database go to `http://localhost:8080/h2-console`
 Password : password
 User : sa
 url : jdbc:h2:mem:blog-app
+
+## ADMIN
+
+ajouter les variables d'environnement ADMIN_LOGIN et ADMIN_PASSWORD.

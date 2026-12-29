@@ -12,11 +12,11 @@ import java.util.Optional;
 @Component
 public class AdminInitializer implements CommandLineRunner {
 
-    PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
     @Value("${ADMIN_LOGIN}")
-    String login;
+    private String login;
     @Value("${ADMIN_PASSWORD}")
-    String password;
+    private String password;
     AdminRepository adminRepository;
 
     AdminInitializer(PasswordEncoder passwordEncoder, AdminRepository adminRepository){
@@ -31,7 +31,7 @@ public class AdminInitializer implements CommandLineRunner {
             Admin adminS = new Admin();
             adminS.setLogin(this.login);
             adminS.setPassword(passwordEncoder.encode(this.password));
-            this.adminRepository.saveAndFlush(adminS);
+            this.adminRepository.save(adminS);
         };
     }
 }
