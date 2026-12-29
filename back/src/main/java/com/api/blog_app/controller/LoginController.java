@@ -21,8 +21,9 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public Authentication login(@RequestBody LoginRequest loginRequest){
+    public String login(@RequestBody LoginRequest loginRequest){
         UsernamePasswordAuthenticationToken usernamePassword = UsernamePasswordAuthenticationToken.unauthenticated(loginRequest.login(), loginRequest.password());
-        return this.authenticationManager.authenticate(usernamePassword);
+        Authentication auth = this.authenticationManager.authenticate(usernamePassword);
+        return auth.getName();
     }
 }
