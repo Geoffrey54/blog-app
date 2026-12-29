@@ -1,22 +1,17 @@
 package com.api.blog_app;
 
-import com.api.blog_app.configuration.PropertySourceResolver;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Properties;
 
-@SpringBootTest
+@SpringBootTest(properties = {"ADMIN_LOGIN=LOGIN", "ADMIN_PASSWORD=PASSWORD"})
 class BlogAppApplicationTests {
 
-	@Autowired
-    private PropertySourceResolver propertySourceResolver;
 
 	@Test
-	void contextLoads() {
-		String login = propertySourceResolver.getAdminLogin();
-		String password = propertySourceResolver.getAdminPassword();
+	void contextLoads(@Autowired Properties properties) {
 	}
 
 }
