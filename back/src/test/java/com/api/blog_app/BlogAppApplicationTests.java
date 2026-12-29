@@ -11,7 +11,7 @@ class BlogAppApplicationTests {
 
 
 	@Test
-	void contextLoads(@Autowired Properties properties) {
+	void contextLoads() {
 	}
 
 }

@@ -23,9 +23,7 @@ public class AdminUserService implements UserDetailsService {
     public UserDetails loadUserByUsername(String admin) throws UsernameNotFoundException {
 
         Optional<Admin> Oadmin = this.adminRepository.findByLogin(admin);
-        Oadmin.orElseThrow(() -> new UsernameNotFoundException("Admin not found"));
-        System.out.println("Oadmin.get().getPassword()" + Oadmin.get().getPassword());
-        UserDetails ud = User.withUsername(Oadmin.get().getLogin()).password(Oadmin.get().getPassword()).build();
-        return ud;
+        Admin adminO = Oadmin.orElseThrow(() -> new UsernameNotFoundException("Admin not found"));
+        return User.withUsername(adminO.getLogin()).password(adminO.getPassword()).build();
     }
 }
