@@ -58,13 +58,13 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtEncoder jwtEncoder(SecretKey secretkey) {
-        return NimbusJwtEncoder.withSecretKey(secretkey).build();
+    public JwtEncoder jwtEncoder(SecretKey key) {
+        return NimbusJwtEncoder.withSecretKey(key).build();
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(SecretKey secretkey) {
-        return NimbusJwtDecoder.withSecretKey(secretkey).build();
+    public JwtDecoder jwtDecoder(SecretKey key) {
+        return NimbusJwtDecoder.withSecretKey(key).build();
     }
 
 }

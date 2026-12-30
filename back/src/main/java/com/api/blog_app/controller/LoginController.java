@@ -33,8 +33,8 @@ public class LoginController {
         UsernamePasswordAuthenticationToken usernamePassword = UsernamePasswordAuthenticationToken.unauthenticated(loginRequest.login(), loginRequest.password());
         Authentication auth = this.authenticationManager.authenticate(usernamePassword);
         JwtClaimsSet jwt = JwtClaimsSet.builder().subject(auth.getName()).issuedAt(Instant.now()).expiresAt(Instant.now().plus(1, ChronoUnit.HOURS)).build();
-        JwtEncoderParameters encoder = JwtEncoderParameters.from(jwt);
-        Jwt finalJwt = jwtEncoder.encode(encoder);
+        JwtEncoderParameters parameters = JwtEncoderParameters.from(jwt);
+        Jwt finalJwt = jwtEncoder.encode(parameters);
         return finalJwt.getTokenValue();
     }
 }
