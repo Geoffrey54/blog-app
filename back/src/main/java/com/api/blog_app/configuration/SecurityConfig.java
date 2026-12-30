@@ -1,5 +1,6 @@
 package com.api.blog_app.configuration;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,7 +12,9 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -35,11 +38,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/blog/api/admin/**").authenticated().anyRequest().permitAll()
 
-                ).httpBasic(Customizer.withDefaults());
-
-
+                ).oauth2ResourceServer((jwt) -> jwt.jwt(Customizer.withDefaults()));
 
         return http.build();
+    }
+
+    @Bean
+    public SecretKey secretkey(){
+        return new SecretKeySpec(jwtSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
     }
 
     @Bean
@@ -53,9 +59,13 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtEncoder jwtEncoder() {
-        SecretKey key = new SecretKeySpec(jwtSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-        return NimbusJwtEncoder.withSecretKey(key).build();
+    public JwtEncoder jwtEncoder(SecretKey secretkey) {
+        return NimbusJwtEncoder.withSecretKey(secretkey).build();
+    }
+
+    @Bean
+    public JwtDecoder jwtDecoder(SecretKey secretkey) {
+        return NimbusJwtDecoder.withSecretKey(secretkey).build();
     }
 
 }
