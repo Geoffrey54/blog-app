@@ -1,1 +1,11 @@
-<p>formulaire works!</p>
+<div class="center">
+  <span class="content">
+    <form [formGroup]="connexion" (ngSubmit)="onSubmit()">
+      <div><label><input class="champ" type="text" formControlName="login" placeholder="login"></label></div>
+      <div><label><input class="champ" type="password" formControlName="password" placeholder="password"></label></div>
+      <button class="valider" type="submit" value="login">
+        Login
+      </button>
+    </form>
+  </span>
+</div>
