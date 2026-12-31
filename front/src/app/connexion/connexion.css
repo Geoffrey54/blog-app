@@ -6,6 +6,6 @@
 }
 
 .connexion {
-  padding-top: 50px;
-  padding-right: 25px;
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-right: 1vw;
 }
