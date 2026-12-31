@@ -1,0 +1,11 @@
+.connexionImg {
+  width: 50px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background-color: #eeeeee;
+}
+
+.connexion {
+  padding-top: 50px;
+  padding-right: 25px;
+}

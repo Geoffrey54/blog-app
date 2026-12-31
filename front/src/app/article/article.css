@@ -12,17 +12,13 @@
 .space
 {
   margin: auto;
-  width: 700px;
+  max-width: 700px;
 }
 
 .titre {
   font-family:  math;
   font-style: oblique;
   text-decoration: aliceblue;
-}
-
-.right {
-  float: right;
 }
 
 .inArticle {
