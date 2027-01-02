@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthenticateService } from '../../service/authenticate-service';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormField, FormRoot, FormsModule],
@@ -13,6 +14,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class Formulaire {
   protected readonly authenticateService = inject(AuthenticateService);
+  private router = inject(Router);
   /*connexion: FormGroup = new FormGroup({
     login: new FormControl('', Validators.required),
     password: new FormControl('', Validators.required),
@@ -37,6 +39,7 @@ export class Formulaire {
         ),
       );
       this.error.set(null);
+      this.router.navigate(['create']);
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.error.set(error.status);
