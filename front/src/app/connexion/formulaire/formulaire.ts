@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, FormRoot],
   selector: 'app-formulaire',
   styleUrl: './formulaire.css',
   templateUrl: './formulaire.html',

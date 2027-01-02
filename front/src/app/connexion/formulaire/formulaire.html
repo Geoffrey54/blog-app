@@ -1,10 +1,12 @@
 <div class="center">
   <span class="content">
-      <div><label><input id="login" [formField]="connexion.login" class="champ" type="text" placeholder="login"></label></div>
-      <div><label><input id="password" [formField]="connexion.password" class="champ" type="password" placeholder="password"></label></div>
-      <button [disabled]="!(connexion().controlValue().password && connexion().controlValue().login)" class="valider" type="submit" value="login">
-        Login
-      </button>
+      <form [formRoot]="connexion">
+        <div><label><input id="login" [formField]="connexion.login" class="champ" type="text" placeholder="login"></label></div>
+        <div><label><input id="password" [formField]="connexion.password" class="champ" type="password" placeholder="password"></label></div>
+        <button [disabled]="!(connexion().controlValue().password && connexion().controlValue().login)" class="valider" type="submit" value="login">
+          Login
+        </button>
+      </form>
   </span>
 </div>
 @if (connexion.login().invalid() && (connexion.login().dirty() || connexion.login().touched())) {
