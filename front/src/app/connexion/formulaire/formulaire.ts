@@ -2,8 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import { AuthenticateService } from '../../service/authenticate-service';
-import { firstValueFrom, tap } from 'rxjs';
+import { catchError, firstValueFrom, of, tap } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [FormField, FormRoot, FormsModule],
@@ -13,11 +14,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class Formulaire {
   protected readonly authenticateService = inject(AuthenticateService);
-  protected token = signal<string | undefined>('');
+  protected token = signal<string | null>('');
   /*connexion: FormGroup = new FormGroup({
     login: new FormControl('', Validators.required),
     password: new FormControl('', Validators.required),
   });*/
+  protected error = signal<number | null>(null);
 
   loginForm = signal({
     login: '',
@@ -30,11 +32,18 @@ export class Formulaire {
   });
 
   async onSubmit() {
-    this.token.set(
-      await firstValueFrom(
-        this.authenticateService
-        .login(this.loginForm().login, this.loginForm().password)
-        )
+    this.error.set(0);
+    try{
+      this.token.set(
+        await firstValueFrom(
+          this.authenticateService
+            .login(this.loginForm().login, this.loginForm().password),
+        ),
       );
+    } catch (error) {
+      if(error instanceof HttpErrorResponse) {
+        this.error.set(error.status);
+      }
+    }
   }
 }

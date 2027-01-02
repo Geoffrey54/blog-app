@@ -23,3 +23,10 @@
     }
   </div>
 }
+@if (error() === 401) {
+  <div class="alert">Non authorisé {{error()}}</div>
+} @else if (error() === 0) {
+  <div class="alert">Site indisponible</div>
+} @else if (error()) {
+  <div class="alert">Une erreur est survenue, réessaie plus tard</div>
+}
