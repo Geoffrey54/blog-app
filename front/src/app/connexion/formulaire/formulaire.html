@@ -1,6 +1,6 @@
 <div class="center">
   <span class="content">
-      <form [formRoot]="connexion">
+      <form [formRoot]="connexion" (ngSubmit)="onSubmit()">
         <div><label><input id="login" [formField]="connexion.login" class="champ" type="text" placeholder="login"></label></div>
         <div><label><input id="password" [formField]="connexion.password" class="champ" type="password" placeholder="password"></label></div>
         <button [disabled]="!(connexion().controlValue().password && connexion().controlValue().login)" class="valider" type="submit" value="login">
