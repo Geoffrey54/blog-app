@@ -1,11 +1,23 @@
 <div class="center">
   <span class="content">
-    <form [formGroup]="connexion" (ngSubmit)="onSubmit()">
-      <div><label><input class="champ" type="text" formControlName="login" placeholder="login"></label></div>
-      <div><label><input class="champ" type="password" formControlName="password" placeholder="password"></label></div>
-      <button class="valider" type="submit" value="login">
+      <div><label><input id="login" [formField]="connexion.login" class="champ" type="text" placeholder="login"></label></div>
+      <div><label><input id="password" [formField]="connexion.password" class="champ" type="password" placeholder="password"></label></div>
+      <button [disabled]="!(connexion().controlValue().password && connexion().controlValue().login)" class="valider" type="submit" value="login">
         Login
       </button>
-    </form>
   </span>
 </div>
+@if (connexion.login().invalid() && (connexion.login().dirty() || connexion.login().touched())) {
+  <div class="alert">
+    @if (connexion.login().errors().find(() => 'required')) {
+      <div>login is required.</div>
+    }
+  </div>
+}
+@if (connexion.password().invalid() && (connexion.password().dirty() || connexion.password().touched())) {
+  <div class="alert">
+    @if (connexion.password().errors().find(() => 'required')) {
+      <div>password is required.</div>
+    }
+  </div>
+}

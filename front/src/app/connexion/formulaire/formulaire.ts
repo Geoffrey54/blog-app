@@ -1,20 +1,27 @@
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [FormField],
   selector: 'app-formulaire',
   styleUrl: './formulaire.css',
   templateUrl: './formulaire.html',
 })
 export class Formulaire {
-  connexion: FormGroup = new FormGroup({
+  /*connexion: FormGroup = new FormGroup({
     login: new FormControl('', Validators.required),
     password: new FormControl('', Validators.required),
+  });*/
+
+  loginForm = signal({
+    login: '',
+    password: '',
   });
 
-  onSubmit() {
-    const formData = this.connexion.value;
-    console.log(formData.login, formData.password);
-  }
+  connexion = form(this.loginForm, (champs) => {
+    required(champs.login);
+    required(champs.password);
+  });
+
+  onSubmit() {}
 }
