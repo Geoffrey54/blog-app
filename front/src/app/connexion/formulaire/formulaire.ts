@@ -13,7 +13,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class Formulaire {
   protected readonly authenticateService = inject(AuthenticateService);
-  protected token = signal<string | null>('');
   /*connexion: FormGroup = new FormGroup({
     login: new FormControl('', Validators.required),
     password: new FormControl('', Validators.required),
@@ -32,7 +31,7 @@ export class Formulaire {
 
   async onSubmit() {
     try {
-      this.token.set(
+      this.authenticateService.token.set(
         await firstValueFrom(
           this.authenticateService.login(this.loginForm().login, this.loginForm().password),
         ),
