@@ -24,7 +24,7 @@
   </div>
 }
 @if (error() === 401) {
-  <div class="alert">Non authorisé {{error()}}</div>
+  <div class="alert">Login ou mot de passe incorrect</div>
 } @else if (error() === 0) {
   <div class="alert">Site indisponible</div>
 } @else if (error()) {

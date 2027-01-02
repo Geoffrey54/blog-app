@@ -2,8 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import { AuthenticateService } from '../../service/authenticate-service';
-import { catchError, firstValueFrom, of, tap } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
@@ -32,16 +31,15 @@ export class Formulaire {
   });
 
   async onSubmit() {
-    this.error.set(0);
-    try{
+    try {
       this.token.set(
         await firstValueFrom(
-          this.authenticateService
-            .login(this.loginForm().login, this.loginForm().password),
+          this.authenticateService.login(this.loginForm().login, this.loginForm().password),
         ),
       );
+      this.error.set(null);
     } catch (error) {
-      if(error instanceof HttpErrorResponse) {
+      if (error instanceof HttpErrorResponse) {
         this.error.set(error.status);
       }
     }
